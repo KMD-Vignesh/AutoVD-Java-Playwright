@@ -214,7 +214,7 @@ Each entry includes the browser name, test category, and author, so one report c
 
 [![CI](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright/actions/workflows/ci.yml/badge.svg)](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright/actions/workflows/ci.yml)
 
-Every push and pull request runs `mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng-chromium.xml` on Ubuntu; the nightly run at 02:00 UTC repeats it across Chromium, Firefox, and WebKit. Each run uploads the ExtentReports HTML report, failure screenshots, and Surefire XML as an artifact kept for 14 days, plus a pass/fail summary on the run page.
+Every push and pull request runs `mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng-chromium.xml` on Ubuntu 24.04, with Chromium, Firefox, and WebKit installed with their system dependencies (the data provider covers all three, so every suite file can reach every browser). The nightly run at 02:00 UTC runs one job per browser suite file. Each run uploads the ExtentReports HTML report, failure screenshots, and Surefire XML as an artifact kept for 14 days, plus a pass/fail summary on the run page.
 
 Check status from the badge above, the **Actions** tab, or `gh run list -R KMD-Vignesh/AutoVD-Java-Playwright`.
 

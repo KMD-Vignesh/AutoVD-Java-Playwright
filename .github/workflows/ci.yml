@@ -25,7 +25,7 @@ concurrency:
 jobs:
   test:
     name: test (${{ matrix.browser }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -43,9 +43,6 @@ jobs:
 
       - name: Compile
         run: mvn -B -ntp test-compile
-
-      - name: Refresh apt index
-        run: sudo apt-get update
 
       # The suite's data provider covers all three browsers, so every browser and its
       # system dependencies must be present even when only one suite file runs.
