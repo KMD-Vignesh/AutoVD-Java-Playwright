@@ -2,7 +2,7 @@
 
 <h1>AutoVD-Java-Playwright</h1>
 
-<p><strong>Playwright UI test automation framework for Java</strong><br>
+<p><strong>UI + API test automation framework for Java</strong><br>
 Playwright · TestNG · Page Objects · ExtentReports · Multi-browser</p>
 
 <p>
@@ -10,6 +10,7 @@ Playwright · TestNG · Page Objects · ExtentReports · Multi-browser</p>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Java-Playwright"><img src="https://img.shields.io/badge/Playwright-1.49.0-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright 1.49.0"></a>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Java-Playwright"><img src="https://img.shields.io/badge/TestNG-7.10.2-FF6F00?style=for-the-badge" alt="TestNG 7.10.2"></a>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Java-Playwright/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com/KMD-Vignesh/AutoVD-Java-Playwright/actions/workflows/ci.yml"><img src="https://github.com/KMD-Vignesh/AutoVD-Java-Playwright/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 </div>
@@ -42,15 +43,15 @@ A Playwright + TestNG framework for browser tests. Extend `BaseTest`, ask for a 
 
 Seven implementations of the same layered idea. Pick the stack your team already uses; the concepts and reports stay familiar.
 
-| Framework                       | Stack                         | Covers    | Repository                                                                                  |
-| :------------------------------ | :---------------------------- | :-------- | :------------------------------------------------------------------------------------------ |
-| **Java + Selenium**             | Java 17 · Selenium 4 · TestNG | UI + REST | [AutoVD-Java-Selenium](https://github.com/KMD-Vignesh/AutoVD-Java-Selenium)                 |
+| Framework                   | Stack                         | Covers    | Repository                                                                                  |
+| :-------------------------- | :---------------------------- | :-------- | :------------------------------------------------------------------------------------------ |
+| **Java + Selenium**         | Java 17 · Selenium 4 · TestNG | UI + REST | [AutoVD-Java-Selenium](https://github.com/KMD-Vignesh/AutoVD-Java-Selenium)                 |
 | **Java + Playwright** — this repo | Java 17 · Playwright · TestNG | UI + REST | [AutoVD-Java-Playwright](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright)             |
-| **C# + Playwright**             | C# · Playwright · NUnit       | UI        | [AutoVD-CS-Playwright](https://github.com/KMD-Vignesh/AutoVD-CS-Playwright)                 |
-| **Python + Selenium**           | Python · Selenium · pytest    | UI + REST | [AutoVD-Python-Selenium](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium)             |
-| **Python + Playwright**         | Python · Playwright · pytest  | UI        | [AutoVD-Python-Playwright](https://github.com/KMD-Vignesh/AutoVD-Python-Playwright)         |
-| **TypeScript + Playwright**     | TypeScript · Playwright       | UI + REST | [AutoVD-Typescript-Playwright](https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright) |
-| **TypeScript + Cypress**        | TypeScript · Cypress          | UI (E2E)  | [AutoVD-Typescript-Cypress](https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress)       |
+| **C# + Playwright**         | C# · Playwright · NUnit       | UI        | [AutoVD-CS-Playwright](https://github.com/KMD-Vignesh/AutoVD-CS-Playwright)                 |
+| **Python + Selenium**       | Python · Selenium · pytest    | UI        | [AutoVD-Python-Selenium](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium)             |
+| **Python + Playwright**     | Python · Playwright · pytest  | UI        | [AutoVD-Python-Playwright](https://github.com/KMD-Vignesh/AutoVD-Python-Playwright)         |
+| **TypeScript + Playwright** | TypeScript · Playwright       | UI + REST | [AutoVD-Typescript-Playwright](https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright) |
+| **TypeScript + Cypress**    | TypeScript · Cypress          | UI (E2E)  | [AutoVD-Typescript-Cypress](https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress)       |
 
 ## Quick Start
 
@@ -208,6 +209,14 @@ AutoVD-Java-Playwright/
 | Skipped screenshots | `Report-ScreenShot/screenshots/skipped/` |
 
 Each entry includes the browser name, test category, and author, so one report covers all three browsers.
+
+## Continuous Integration
+
+[![CI](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright/actions/workflows/ci.yml/badge.svg)](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright/actions/workflows/ci.yml)
+
+Every push and pull request runs `mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng-chromium.xml` on Ubuntu; the nightly run at 02:00 UTC repeats it across Chromium, Firefox, and WebKit. Each run uploads the ExtentReports HTML report, failure screenshots, and Surefire XML as an artifact kept for 14 days, plus a pass/fail summary on the run page.
+
+Check status from the badge above, the **Actions** tab, or `gh run list -R KMD-Vignesh/AutoVD-Java-Playwright`.
 
 ## Troubleshooting
 
